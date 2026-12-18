@@ -22,6 +22,8 @@
 #   Keep only methods used for classification
 #   ADDENDUM: Magnus Breder Birkenes, National Library of Norway, 2023
 #   Updated tokenise() with a new flatten function, using itertools chain - much faster
+#   ADDENDUM: Magnus Breder Birkenes, National Library of Norway, 2026
+#   Updated tokenise(): now uses the compiled pattern instead of re.split() with compiled pattern as argument - much faster
 #
 """An implementation of the ``N-Gram-Based Text Categorization'' algorithm.
 
@@ -119,7 +121,7 @@ class NGramModel:
         on the input text; this includes whitespace (like byte order
         marks) that might not all be in SPLITCHARS
         """
-        tokens = (re.split(self.SPLITCHARS, t) for t in text.split())
+        tokens = (self.SPLITCHARS.split(t) for t in text.split())
         return list(itertools.chain.from_iterable(tokens))
 
     def freq_of_text(self, text: str, freq: dict[str, float]) -> dict[str, float]:
