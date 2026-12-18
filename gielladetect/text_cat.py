@@ -23,7 +23,7 @@
 #   ADDENDUM: Magnus Breder Birkenes, National Library of Norway, 2023
 #   Updated tokenise() with a new flatten function, using itertools chain - much faster
 #   ADDENDUM: Magnus Breder Birkenes, National Library of Norway, 2026
-#   Updated tokenise(): now uses the compiled pattern instead of re.split() with compiled pattern as argument - much faster
+#   Updated tokenise(): now uses the compiled pattern instead of re.split()
 #
 """An implementation of the ``N-Gram-Based Text Categorization'' algorithm.
 
